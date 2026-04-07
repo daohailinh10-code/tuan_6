@@ -16,8 +16,8 @@ struct List {
     Node* head;
 };
 
-void init(List &l) {
-    l.head = NULL;
+void init(List &listFile) {
+    listFile.head = NULL;
 }
 
 Node* taoNode(File x) {
@@ -27,27 +27,27 @@ Node* taoNode(File x) {
     return p;
 }
 
-void chenTheoThoiGian(List &l, File x) {
+void chenTheoThoiGian(List &listFile, File x) {
     Node* p = taoNode(x);
 
-    if (l.head == NULL || x.thoiGian < l.head->data.thoiGian) {
-        p->next = l.head;
-        l.head = p;
+    if (listFile.head == NULL || x.thoiGian < listFile.head->data.thoiGian) {
+        p->next = listFile.head;
+        listFile.head = p;
         return;
     }
 
-    Node* cur = l.head;
-    while (cur->next != NULL && cur->next->data.thoiGian < x.thoiGian) {
-        cur = cur->next;
+    Node* vitri = listFile.head;
+    while (vitri->next != NULL && vitri->next->data.thoiGian < x.thoiGian) {
+        vitri = vitri->next;
     }
 
-    p->next = cur->next;
-    cur->next = p;
+    p->next = vitri->next;
+    vitri->next = p;
 }
 
-double tongKichThuoc(List l) {
+double tongKichThuoc(List listFile) {
     double sum = 0;
-    Node* p = l.head;
+    Node* p = listFile.head;
     while (p != NULL) {
         sum += p->data.kichThuoc;
         p = p->next;
@@ -55,9 +55,9 @@ double tongKichThuoc(List l) {
     return sum;
 }
 
-Node* timMin(List l) {
-    Node* minNode = l.head;
-    Node* p = l.head;
+Node* timMin(List listFile) {
+    Node* minNode = listFile.head;
+    Node* p = listFile.head;
 
     while (p != NULL) {
         if (p->data.kichThuoc < minNode->data.kichThuoc)
@@ -67,25 +67,25 @@ Node* timMin(List l) {
     return minNode;
 }
 
-void xoaNode(List &l, Node* target) {
-    if (l.head == target) {
-        l.head = l.head->next;
-        delete target;
+void xoaNode(List &listFile, Node* Filecanxoa) {
+    if (listFile.head == Filecanxoa) {
+        listFile.head = listFile.head->next;
+        delete Filecanxoa ;
         return;
     }
 
-    Node* p = l.head;
-    while (p->next != target)
+    Node* p = listFile.head;
+    while (p->next != Filecanxoa)
         p = p->next;
 
-    p->next = target->next;
-    delete target;
+    p->next = Filecanxoa->next;
+    delete Filecanxoa;
 }
 
-void backupUSB(List &l) {
-    while (tongKichThuoc(l) > 32000) {
-        Node* minNode = timMin(l);
-        xoaNode(l, minNode);
+void backupUSB(List &listFile) {
+    while (tongKichThuoc(listFile) > 32000) {
+        Node* minNode = timMin(listFile);
+        xoaNode(listFile, minNode);
     }
 }
 
