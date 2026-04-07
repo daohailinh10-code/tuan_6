@@ -1,0 +1,91 @@
+#include <iostream>
+using namespace std;
+
+struct File {
+    string tenFile;
+    double kichThuoc;
+    long long thoiGian;
+};
+
+struct Node {
+    File data;
+    Node* next;
+};
+
+struct List {
+    Node* head;
+};
+
+void init(List &l) {
+    l.head = NULL;
+}
+
+Node* taoNode(File x) {
+    Node* p = new Node;
+    p->data = x;
+    p->next = NULL;
+    return p;
+}
+
+void chenTheoThoiGian(List &l, File x) {
+    Node* p = taoNode(x);
+
+    if (l.head == NULL || x.thoiGian < l.head->data.thoiGian) {
+        p->next = l.head;
+        l.head = p;
+        return;
+    }
+
+    Node* cur = l.head;
+    while (cur->next != NULL && cur->next->data.thoiGian < x.thoiGian) {
+        cur = cur->next;
+    }
+
+    p->next = cur->next;
+    cur->next = p;
+}
+
+double tongKichThuoc(List l) {
+    double sum = 0;
+    Node* p = l.head;
+    while (p != NULL) {
+        sum += p->data.kichThuoc;
+        p = p->next;
+    }
+    return sum;
+}
+
+Node* timMin(List l) {
+    Node* minNode = l.head;
+    Node* p = l.head;
+
+    while (p != NULL) {
+        if (p->data.kichThuoc < minNode->data.kichThuoc)
+            minNode = p;
+        p = p->next;
+    }
+    return minNode;
+}
+
+void xoaNode(List &l, Node* target) {
+    if (l.head == target) {
+        l.head = l.head->next;
+        delete target;
+        return;
+    }
+
+    Node* p = l.head;
+    while (p->next != target)
+        p = p->next;
+
+    p->next = target->next;
+    delete target;
+}
+
+void backupUSB(List &l) {
+    while (tongKichThuoc(l) > 32000) {
+        Node* minNode = timMin(l);
+        xoaNode(l, minNode);
+    }
+}
+
